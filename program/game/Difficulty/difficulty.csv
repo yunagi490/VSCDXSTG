@@ -1,0 +1,8 @@
+difficulty,enemy_speed,enemy_hp,bullet_speed,bullet_count,shot_interval,boss_hp,boss_phase_duration,bullet_spread,special_attack_interval,additional_layers
+EGG,0.87,0.87,0.80,0.60,1.40,0.80,1.00,1.00,1.40,0
+EASY,0.90,0.90,0.90,0.80,1.20,0.90,1.00,1.00,1.20,0
+NORMAL,1.00,1.00,1.00,1.00,1.00,1.00,1.00,1.00,1.00,0
+HARD,1.10,1.10,1.10,1.20,0.90,1.10,1.00,1.00,0.90,0
+LUNATIC,1.20,1.20,1.20,1.50,0.80,1.20,1.00,1.00,0.80,1
+RAGNAROK,1.40,1.40,1.40,1.80,0.70,1.40,1.00,1.00,0.70,1
+APOTHEOSIS,1.60,1.60,1.60,2.00,0.60,1.60,1.00,1.00,0.60,2
