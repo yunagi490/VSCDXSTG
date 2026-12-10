@@ -21,7 +21,8 @@ public:
     }
 
 private:
-    static constexpr std::size_t PROFILE_COUNT = 7;
+    static constexpr std::size_t PROFILE_COUNT =
+    static_cast<std::size_t>(DifficultyType::COUNT);
 
     std::array<DifficultyProfile, PROFILE_COUNT> profiles{};
 
