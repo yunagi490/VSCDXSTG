@@ -31,6 +31,9 @@
 // 1: デバッグキー有効 (F1:KOMY F2:SUZU を次のボス撃破後に出す / F3:ボス即死)
 #define VSC_DEBUG_KEYS 1
 
+// パフォーマンス計測機能
+#define VSC_PERFORMANCE_MONITOR 1
+
 #define VS_PI 3.14159265358979323846
 #define DEG2RAD(d) ((d) * VS_PI / 180.0)
 

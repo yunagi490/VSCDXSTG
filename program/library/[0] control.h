@@ -65,15 +65,14 @@ private:
     void SpawnBoss(EXBOSS_KIND kind);
     void ClearEnemies();
     void OnBossDead();
-
-    void Update();
     void Collide();
-    void Draw();
     void DrawBanner() const;
     void DrawHud() const;
 
 public:
     void All();
+    void Update();
+    void Draw();
     void GetPlayerPosition(double *x, double *y);
     void GetEnemyPosition(int index, double *x, double *y);
     static CONTROL &GetInstance()

@@ -4,6 +4,7 @@
 #include <time.h>
 #include "DxLib.h"
 #include "[0] control.h"
+#include "performance/performance_monitor.h"
 
 // キー取得配列
 char key[256];
@@ -34,11 +35,79 @@ int WINAPI WinMain(HINSTANCE, HINSTANCE, LPSTR, int)
     SetDrawMode(DX_DRAWMODE_BILINEAR); // 縮小描画をなめらかに
 
     CONTROL &control = CONTROL::GetInstance();
-    while (ProcessMessage() == 0 && ClearDrawScreen() == 0 &&
-           GetHitKeyStateAll(key) == 0 && key[KEY_INPUT_ESCAPE] == 0)
+    PerformanceMonitor performance;
+    bool showPerformance = true;
+    bool prevF4 = false;
+    double previousUpdateTime = 0.0;
+    while (true)
     {
-        control.All();
-        ScreenFlip();
+        performance.beginFrame();
+        // Windowsメッセージ・入力処理
+        if (ProcessMessage() != 0 ||
+            GetHitKeyStateAll(key) != 0 ||
+            key[KEY_INPUT_ESCAPE] != 0)
+        {
+            break;
+        }
+
+        // F4でパフォーマンス表示切り替え
+        const bool currentF4 = key[KEY_INPUT_F4] != 0;
+        if (currentF4 && !prevF4)
+        {
+            showPerformance = !showPerformance;
+        }
+        prevF4 = currentF4;
+
+        // ゲームロジック更新
+        performance.beginSection();
+        control.Update();
+        performance.endUpdate();
+
+        // 描画処理
+        performance.beginSection();
+        if (ClearDrawScreen() != 0)
+        {
+            break;
+        }
+        control.Draw();
+        // パフォーマンス情報表示
+        if (showPerformance)
+        {
+            const unsigned int color = GetColor(100, 255, 100);
+            DrawFormatString(
+                406, 270, color,
+                "FPS    : %6.2f", performance.getFPS());
+            DrawFormatString(
+                406, 290, color,
+                "FRAME  : %6.3f ms", performance.getFrameTime());
+            DrawFormatString(
+                406, 310, color,
+                "UPDATE : %6.3f ms", previousUpdateTime);
+            DrawFormatString(
+                406, 330, color,
+                "DRAW   : %6.3f ms", performance.getDrawTime());
+            DrawFormatString(
+                406, 350, color,
+                "FLIP   : %6.3f ms", performance.getFlipTime());
+        }
+
+        performance.endDraw();
+
+        // 画面転送・VSync
+        performance.beginSection();
+
+        const int flipResult = ScreenFlip();
+
+        performance.endFlip();
+        performance.endFrame();
+
+        // 次回のHUD描画用に計測結果を保持
+        previousUpdateTime = performance.getUpdateTime();
+
+        if (flipResult != 0)
+        {
+            break;
+        }
     }
 
     // Dxライブラリ使用の終了処理
