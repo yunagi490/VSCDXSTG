@@ -3,8 +3,11 @@
 #include <stdlib.h>
 #include <time.h>
 #include "DxLib.h"
+
 #include "[0] control.h"
+
 #include "performance/performance_monitor.h"
+#include "performance/performance_logger.h"
 
 // キー取得配列
 char key[256];
@@ -36,6 +39,8 @@ int WINAPI WinMain(HINSTANCE, HINSTANCE, LPSTR, int)
 
     CONTROL &control = CONTROL::GetInstance();
     PerformanceMonitor performance;
+    PerformanceLogger logger;
+    const bool loggingEnabled = logger.open();
     bool showPerformance = true;
     bool prevF4 = false;
     double previousUpdateTime = 0.0;
@@ -108,7 +113,14 @@ int WINAPI WinMain(HINSTANCE, HINSTANCE, LPSTR, int)
         {
             break;
         }
+
+        if (loggingEnabled)
+        {
+            logger.record(performance);
+        }
     }
+    // ログファイルを閉じる
+    logger.close();
 
     // Dxライブラリ使用の終了処理
     DxLib_End();
